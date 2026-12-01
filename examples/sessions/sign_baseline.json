@@ -1,0 +1,14 @@
+{
+  "schema": "fwstack/session/v1",
+  "name": "东西向换牌·基线场（东灯第4拍灭、西灯第7拍亮）",
+  "contract": {"tick_us": 1000, "min_dark_ticks": 2},
+  "wiring": "../wiring/venue_no.fwwire",
+  "replays": [
+    {
+      "config": "../../build/signctl_venue_shared.json",
+      "events": "../events_sign.json",
+      "hooks": "../hooks/sign_base.fwhook",
+      "mode": "SIGN"
+    }
+  ]
+}

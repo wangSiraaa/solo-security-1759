@@ -1,0 +1,10 @@
+# 联锁场挂写单（配合 venue_nc.fwwire 与 signctl2 交付）：
+# 同拍两笔连写 + 一笔并写；L2 为过渡辅助线，不进任何灯组。
+hooks 联锁换牌 {
+    width 3;
+    init 0x1;                        # 起始：L0 高（东灯受电）
+
+    at phase_east exit clear 0x1;    # 第 4 拍第一笔：东灯线下闸 -> 全暗
+    at phase_east exit set   0x4;    # 第 4 拍第二笔：过渡辅助线上电（同拍连写，先后有序）
+    at phase_dark exit write 0x6;    # 第 7 拍：一笔并写，西灯线与辅助线同笔原子生效
+}

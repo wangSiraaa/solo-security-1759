@@ -1,0 +1,9 @@
+# 变体挂写单：只把“点西灯”那一笔移到更早的挂点（mark_b 退出，第 3 拍），
+# 东灯仍在第 4 拍才灭——第 3 拍起两路输出同时为高。
+hooks 换牌西灯提前 {
+    width 2;
+    init 0x1;
+
+    at mark_b    exit set   0x2;     # 第 3 拍：西灯线提前上电
+    at east_hold exit clear 0x1;     # 第 4 拍：东灯线才下闸
+}

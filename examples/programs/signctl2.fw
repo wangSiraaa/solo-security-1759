@@ -1,0 +1,31 @@
+# 另一块换牌教学控制板固件（另一次正常板卡交付）：
+# 相位函数结构不同，全程关中断，排队事件在前台序列结束后统一处理。
+# 供电工以临时改接（常闭联锁）、同拍两笔连写与成组并写验一张新场次单。
+program signctl2 {
+    mode SIGN entry run;
+
+    irq high handler hi2 arrivals 1 per_period;
+    irq low  handler lo2 arrivals 1 per_period;
+
+    func run(frame 32 bytes, work 0 us) : mode SIGN {
+        irq off all;
+        call phase_east;
+        call phase_dark;
+        call phase_west;
+    }
+
+    func phase_east(frame 24 bytes, work 4000 us) {
+    }
+
+    func phase_dark(frame 24 bytes, work 3000 us) {
+    }
+
+    func phase_west(frame 24 bytes, work 2000 us) {
+    }
+
+    func hi2(frame 24 bytes, work 40 us) {
+    }
+
+    func lo2(frame 24 bytes, work 60 us) {
+    }
+}

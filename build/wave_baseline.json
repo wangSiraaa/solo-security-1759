@@ -1,0 +1,85 @@
+{
+  "schema": "fwstack/wave/v1",
+  "config": "signctl@37f8349027eb7b95+VENUE@3c0491c88fb1323f/shared",
+  "config_id": "14796c692b7f79a4",
+  "hooks": {
+    "name": "换牌基线",
+    "fingerprint": "8265e49b62576af8"
+  },
+  "mode": "SIGN",
+  "width": 2,
+  "init": 1,
+  "finished_at": 10100,
+  "writes": [
+    {
+      "seq": 0,
+      "t": 4000,
+      "point": "east_hold:exit",
+      "op": "clear",
+      "operand": 1,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "seq": 1,
+      "t": 7000,
+      "point": "dark_gap:exit",
+      "op": "set",
+      "operand": 2,
+      "before": 0,
+      "after": 2
+    }
+  ],
+  "lines": [
+    {
+      "line": 0,
+      "start_level": 1,
+      "changes": [
+        {
+          "t": 4000,
+          "seq": 0,
+          "level": 0
+        }
+      ],
+      "segments": [
+        {
+          "level": 1,
+          "start": 0,
+          "end": 4000,
+          "duration": 4000
+        },
+        {
+          "level": 0,
+          "start": 4000,
+          "end": 10100,
+          "duration": 6100
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "start_level": 0,
+      "changes": [
+        {
+          "t": 7000,
+          "seq": 1,
+          "level": 1
+        }
+      ],
+      "segments": [
+        {
+          "level": 0,
+          "start": 0,
+          "end": 7000,
+          "duration": 7000
+        },
+        {
+          "level": 1,
+          "start": 7000,
+          "end": 10100,
+          "duration": 3100
+        }
+      ]
+    }
+  ]
+}

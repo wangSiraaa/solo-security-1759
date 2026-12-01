@@ -1,0 +1,10 @@
+# 独立常开接法：两组对向通行灯各接一路独立常开触点，线高即亮。
+wiring 独立常开 {
+    group EAST {
+        branch L0;                   # 东灯组：L0 常开触点
+    }
+    group WEST {
+        branch L1;                   # 西灯组：L1 常开触点
+    }
+    oppose EAST WEST;                # 对向通行灯，永不可同时受电
+}

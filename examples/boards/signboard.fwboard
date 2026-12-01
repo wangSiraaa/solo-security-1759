@@ -1,0 +1,9 @@
+# 场馆换牌教学板：RAM 充裕，两级中断的最晚响应按换牌序列的时长放宽，
+# 采样周期覆盖完整换牌过程（东灯保持 4 拍 + 全暗 3 拍 + 西灯保持）。
+board VENUE {
+    ram 2048 bytes;
+    reserve vectors [1984, 2048);
+    period 20000 us;
+    deadline high 12000 us;
+    deadline low  12000 us;
+}

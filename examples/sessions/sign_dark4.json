@@ -1,0 +1,14 @@
+{
+  "schema": "fwstack/session/v1",
+  "name": "东西向换牌·暗期4拍场（基线波形，合同要求全暗4拍）",
+  "contract": {"tick_us": 1000, "min_dark_ticks": 4},
+  "wiring": "../wiring/venue_no.fwwire",
+  "replays": [
+    {
+      "config": "../../build/signctl_venue_shared.json",
+      "events": "../events_sign.json",
+      "hooks": "../hooks/sign_base.fwhook",
+      "mode": "SIGN"
+    }
+  ]
+}

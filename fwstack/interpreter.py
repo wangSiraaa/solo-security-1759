@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from .deliver import verify_fingerprints
 from .model import HIGH, LOW, LEVELS, Function, Program
 from .parser import parse_board_file, parse_program_file
+from .waveform import WaveRecorder
 
 _PRIORITY = {HIGH: 1, LOW: 0}
 
@@ -59,6 +60,7 @@ class ReplayResult:
     finished_at: int
     records: list[EventRecord]
     violations: list[str] = field(default_factory=list)
+    waveform: object | None = None      # 挂了写单时为 WaveSession，否则 None
 
 
 def _load_sources(cfg: dict, base_dir: str):
@@ -74,7 +76,7 @@ def _load_sources(cfg: dict, base_dir: str):
 
 class _VM:
     def __init__(self, prog: Program, board, cfg: dict, mode: str,
-                 events: list[Event]):
+                 events: list[Event], hooks=None):
         self.prog = prog
         self.board = board
         self.cfg = cfg
@@ -90,6 +92,8 @@ class _VM:
         self.peak = 0
         self.overflow = False
         self.capacity = sum(r["size"] for r in cfg["memory_layout"])
+        # 挂写单为空时不创建记录器，旧课（无输出接线）回放路径零变化
+        self.recorder = WaveRecorder(hooks) if hooks is not None else None
 
     # -- 栈记账 --------------------------------------------------------------
     def _depth(self) -> int:
@@ -112,6 +116,8 @@ class _VM:
         frame = Frame(fn, stmts)
         self.stacks[self.ctx].append(frame)
         self._charge()
+        if self.recorder is not None:
+            self.recorder.fire(fn.name, "enter", self.t)   # 进入点上的笔
         return frame
 
     # -- 事件 ---------------------------------------------------------------
@@ -177,7 +183,9 @@ class _VM:
             self._inject()
             frame = stk[-1]
             if frame.pc >= len(frame.stmts):
-                stk.pop()
+                popped = stk.pop()
+                if self.recorder is not None:
+                    self.recorder.fire(popped.func.name, "exit", self.t)  # 退出点上的笔
                 self._charge()
                 if not stk:
                     return
@@ -259,6 +267,9 @@ class _VM:
             if rec.state == "arrived":
                 rec.state = "deferred_overflow"
         violations = list(self._violations())
+        wave = None
+        if self.recorder is not None:
+            wave = self.recorder.to_session(self.cfg, self.mode, self.t)
         return ReplayResult(
             ok=not violations and not self.overflow,
             mode=self.mode,
@@ -269,6 +280,7 @@ class _VM:
             finished_at=self.t,
             records=sorted(self.records.values(), key=lambda r: r.seq),
             violations=violations,
+            waveform=wave,
         )
 
     def _violations(self) -> list[str]:
@@ -288,11 +300,18 @@ class _VM:
 
 
 def replay(cfg: dict, event_list: list[dict], mode: str | None = None,
-           base_dir: str = ".") -> ReplayResult:
+           base_dir: str = ".", hooks=None) -> ReplayResult:
     prog, board = _load_sources(cfg, base_dir)
     mode = mode or next(iter(cfg["modes"]))
     if mode not in cfg["modes"]:
         raise ReplayError(f"配置中没有模式 {mode!r}，可选 {sorted(cfg['modes'])}")
+    if hooks is not None:
+        unknown = sorted({h.func for h in hooks.hooks} - set(prog.functions))
+        if unknown:
+            raise ReplayError(
+                f"挂写单 {hooks.name} 把笔挂到了程序中不存在的函数 {unknown}；"
+                "笔只能挂到已有函数或中断处理函数的进出点"
+            )
     events = [Event(at=int(e["at"]), level=e["level"], seq=i)
               for i, e in enumerate(event_list)]
     for ev in events:
@@ -309,4 +328,4 @@ def replay(cfg: dict, event_list: list[dict], mode: str | None = None,
             raise ReplayError(
                 f"{lvl} 事件 {n} 个超过交付承诺的每周期 {bound} 个；该事件列不在保证范围内"
             )
-    return _VM(prog, board, cfg, mode, events).run()
+    return _VM(prog, board, cfg, mode, events, hooks=hooks).run()

@@ -1,0 +1,666 @@
+{
+  "schema": "fwstack/permits/v1",
+  "next_no": 5,
+  "entries": [
+    {
+      "permit_no": "OPN-0001",
+      "status": "OPEN",
+      "session": "东西向换牌·基线场（东灯第4拍灭、西灯第7拍亮）",
+      "session_path": "/workspace/examples/sessions/sign_baseline.json",
+      "session_fingerprint": "bf147e69c611653d",
+      "contract": {
+        "tick_us": 1000,
+        "min_dark_ticks": 2
+      },
+      "wiring": {
+        "path": "../wiring/venue_no.fwwire",
+        "name": "独立常开",
+        "fingerprint": "4c0a1586822a6d3a"
+      },
+      "replays": [
+        {
+          "config": "../../build/signctl_venue_shared.json",
+          "hooks": "../hooks/sign_base.fwhook",
+          "events": "../events_sign.json",
+          "mode": "SIGN",
+          "ok": true,
+          "error": null,
+          "sampling_violations": [],
+          "lamp_violations": [],
+          "transitions": [
+            {
+              "pair": [
+                "EAST",
+                "WEST"
+              ],
+              "to_side": "WEST",
+              "t": 7000,
+              "write_seq": 1,
+              "dark_us": 3000,
+              "required_us": 2000,
+              "ok": true
+            }
+          ],
+          "writes": [
+            {
+              "seq": 0,
+              "t": 4000,
+              "point": "east_hold:exit",
+              "op": "clear",
+              "operand": 1,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "seq": 1,
+              "t": 7000,
+              "point": "dark_gap:exit",
+              "op": "set",
+              "operand": 2,
+              "before": 0,
+              "after": 2
+            }
+          ],
+          "finished_at": 10100,
+          "wave": {
+            "schema": "fwstack/wave/v1",
+            "config": "signctl@37f8349027eb7b95+VENUE@3c0491c88fb1323f/shared",
+            "config_id": "14796c692b7f79a4",
+            "hooks": {
+              "name": "换牌基线",
+              "fingerprint": "8265e49b62576af8"
+            },
+            "mode": "SIGN",
+            "width": 2,
+            "init": 1,
+            "finished_at": 10100,
+            "writes": [
+              {
+                "seq": 0,
+                "t": 4000,
+                "point": "east_hold:exit",
+                "op": "clear",
+                "operand": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "seq": 1,
+                "t": 7000,
+                "point": "dark_gap:exit",
+                "op": "set",
+                "operand": 2,
+                "before": 0,
+                "after": 2
+              }
+            ],
+            "lines": [
+              {
+                "line": 0,
+                "start_level": 1,
+                "changes": [
+                  {
+                    "t": 4000,
+                    "seq": 0,
+                    "level": 0
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 1,
+                    "start": 0,
+                    "end": 4000,
+                    "duration": 4000
+                  },
+                  {
+                    "level": 0,
+                    "start": 4000,
+                    "end": 10100,
+                    "duration": 6100
+                  }
+                ]
+              },
+              {
+                "line": 1,
+                "start_level": 0,
+                "changes": [
+                  {
+                    "t": 7000,
+                    "seq": 1,
+                    "level": 1
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 0,
+                    "start": 0,
+                    "end": 7000,
+                    "duration": 7000
+                  },
+                  {
+                    "level": 1,
+                    "start": 7000,
+                    "end": 10100,
+                    "duration": 3100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "first_failure": null
+    },
+    {
+      "permit_no": "OPN-0002",
+      "status": "REJECTED",
+      "session": "东西向换牌·西灯提前场（西灯第3拍即亮、东灯第4拍才灭）",
+      "session_path": "/workspace/examples/sessions/sign_moved.json",
+      "session_fingerprint": "cadf7ad6837d2251",
+      "contract": {
+        "tick_us": 1000,
+        "min_dark_ticks": 2
+      },
+      "wiring": {
+        "path": "../wiring/venue_no.fwwire",
+        "name": "独立常开",
+        "fingerprint": "4c0a1586822a6d3a"
+      },
+      "replays": [
+        {
+          "config": "../../build/signctl_venue_shared.json",
+          "hooks": "../hooks/sign_moved.fwhook",
+          "events": "../events_sign.json",
+          "mode": "SIGN",
+          "ok": false,
+          "error": null,
+          "sampling_violations": [],
+          "lamp_violations": [
+            "第 0 笔（mark_b:exit，t=3000us）生效后，对向灯组 EAST/WEST 同时受电",
+            "换向 EAST→WEST 前连续全暗仅 0us（0 拍），合同要求 2 拍（2000us），差 2 拍（第 1 笔 east_hold:exit，t=4000us）"
+          ],
+          "transitions": [
+            {
+              "pair": [
+                "EAST",
+                "WEST"
+              ],
+              "to_side": "WEST",
+              "t": 4000,
+              "write_seq": 1,
+              "dark_us": 0,
+              "required_us": 2000,
+              "ok": false
+            }
+          ],
+          "writes": [
+            {
+              "seq": 0,
+              "t": 3000,
+              "point": "mark_b:exit",
+              "op": "set",
+              "operand": 2,
+              "before": 1,
+              "after": 3
+            },
+            {
+              "seq": 1,
+              "t": 4000,
+              "point": "east_hold:exit",
+              "op": "clear",
+              "operand": 1,
+              "before": 3,
+              "after": 2
+            }
+          ],
+          "finished_at": 10100,
+          "wave": {
+            "schema": "fwstack/wave/v1",
+            "config": "signctl@37f8349027eb7b95+VENUE@3c0491c88fb1323f/shared",
+            "config_id": "14796c692b7f79a4",
+            "hooks": {
+              "name": "换牌西灯提前",
+              "fingerprint": "f09bc09b132c2671"
+            },
+            "mode": "SIGN",
+            "width": 2,
+            "init": 1,
+            "finished_at": 10100,
+            "writes": [
+              {
+                "seq": 0,
+                "t": 3000,
+                "point": "mark_b:exit",
+                "op": "set",
+                "operand": 2,
+                "before": 1,
+                "after": 3
+              },
+              {
+                "seq": 1,
+                "t": 4000,
+                "point": "east_hold:exit",
+                "op": "clear",
+                "operand": 1,
+                "before": 3,
+                "after": 2
+              }
+            ],
+            "lines": [
+              {
+                "line": 0,
+                "start_level": 1,
+                "changes": [
+                  {
+                    "t": 4000,
+                    "seq": 1,
+                    "level": 0
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 1,
+                    "start": 0,
+                    "end": 4000,
+                    "duration": 4000
+                  },
+                  {
+                    "level": 0,
+                    "start": 4000,
+                    "end": 10100,
+                    "duration": 6100
+                  }
+                ]
+              },
+              {
+                "line": 1,
+                "start_level": 0,
+                "changes": [
+                  {
+                    "t": 3000,
+                    "seq": 0,
+                    "level": 1
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 0,
+                    "start": 0,
+                    "end": 3000,
+                    "duration": 3000
+                  },
+                  {
+                    "level": 1,
+                    "start": 3000,
+                    "end": 10100,
+                    "duration": 7100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "first_failure": {
+        "replay_index": 0,
+        "kind": "simultaneous",
+        "t": 3000,
+        "write_seq": 0,
+        "point": "mark_b:exit",
+        "deficit_ticks": null,
+        "detail": "第 0 笔（mark_b:exit，t=3000us）生效后，对向灯组 EAST/WEST 同时受电"
+      }
+    },
+    {
+      "permit_no": "OPN-0003",
+      "status": "REJECTED",
+      "session": "东西向换牌·暗期4拍场（基线波形，合同要求全暗4拍）",
+      "session_path": "/workspace/examples/sessions/sign_dark4.json",
+      "session_fingerprint": "cfa33c84be1a05ae",
+      "contract": {
+        "tick_us": 1000,
+        "min_dark_ticks": 4
+      },
+      "wiring": {
+        "path": "../wiring/venue_no.fwwire",
+        "name": "独立常开",
+        "fingerprint": "4c0a1586822a6d3a"
+      },
+      "replays": [
+        {
+          "config": "../../build/signctl_venue_shared.json",
+          "hooks": "../hooks/sign_base.fwhook",
+          "events": "../events_sign.json",
+          "mode": "SIGN",
+          "ok": false,
+          "error": null,
+          "sampling_violations": [],
+          "lamp_violations": [
+            "换向 EAST→WEST 前连续全暗仅 3000us（3 拍），合同要求 4 拍（4000us），差 1 拍（第 1 笔 dark_gap:exit，t=7000us）"
+          ],
+          "transitions": [
+            {
+              "pair": [
+                "EAST",
+                "WEST"
+              ],
+              "to_side": "WEST",
+              "t": 7000,
+              "write_seq": 1,
+              "dark_us": 3000,
+              "required_us": 4000,
+              "ok": false
+            }
+          ],
+          "writes": [
+            {
+              "seq": 0,
+              "t": 4000,
+              "point": "east_hold:exit",
+              "op": "clear",
+              "operand": 1,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "seq": 1,
+              "t": 7000,
+              "point": "dark_gap:exit",
+              "op": "set",
+              "operand": 2,
+              "before": 0,
+              "after": 2
+            }
+          ],
+          "finished_at": 10100,
+          "wave": {
+            "schema": "fwstack/wave/v1",
+            "config": "signctl@37f8349027eb7b95+VENUE@3c0491c88fb1323f/shared",
+            "config_id": "14796c692b7f79a4",
+            "hooks": {
+              "name": "换牌基线",
+              "fingerprint": "8265e49b62576af8"
+            },
+            "mode": "SIGN",
+            "width": 2,
+            "init": 1,
+            "finished_at": 10100,
+            "writes": [
+              {
+                "seq": 0,
+                "t": 4000,
+                "point": "east_hold:exit",
+                "op": "clear",
+                "operand": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "seq": 1,
+                "t": 7000,
+                "point": "dark_gap:exit",
+                "op": "set",
+                "operand": 2,
+                "before": 0,
+                "after": 2
+              }
+            ],
+            "lines": [
+              {
+                "line": 0,
+                "start_level": 1,
+                "changes": [
+                  {
+                    "t": 4000,
+                    "seq": 0,
+                    "level": 0
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 1,
+                    "start": 0,
+                    "end": 4000,
+                    "duration": 4000
+                  },
+                  {
+                    "level": 0,
+                    "start": 4000,
+                    "end": 10100,
+                    "duration": 6100
+                  }
+                ]
+              },
+              {
+                "line": 1,
+                "start_level": 0,
+                "changes": [
+                  {
+                    "t": 7000,
+                    "seq": 1,
+                    "level": 1
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 0,
+                    "start": 0,
+                    "end": 7000,
+                    "duration": 7000
+                  },
+                  {
+                    "level": 1,
+                    "start": 7000,
+                    "end": 10100,
+                    "duration": 3100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "first_failure": {
+        "replay_index": 0,
+        "kind": "dark_gap",
+        "t": 7000,
+        "write_seq": 1,
+        "point": "dark_gap:exit",
+        "deficit_ticks": 1,
+        "detail": "换向 EAST→WEST 前连续全暗仅 3000us（3 拍），合同要求 4 拍（4000us），差 1 拍（第 1 笔 dark_gap:exit，t=7000us）"
+      }
+    },
+    {
+      "permit_no": "OPN-0004",
+      "status": "OPEN",
+      "session": "东西向换牌·联锁新场（另一次交付，常闭联锁+同拍连写+并写）",
+      "session_path": "/workspace/examples/sessions/sign_nc.json",
+      "session_fingerprint": "eb89dab0d5c95225",
+      "contract": {
+        "tick_us": 1000,
+        "min_dark_ticks": 2
+      },
+      "wiring": {
+        "path": "../wiring/venue_nc.fwwire",
+        "name": "联锁常闭",
+        "fingerprint": "bd637d010c313c99"
+      },
+      "replays": [
+        {
+          "config": "../../build/signctl2_venue_shared.json",
+          "hooks": "../hooks/sign_nc.fwhook",
+          "events": "../events_sign.json",
+          "mode": "SIGN",
+          "ok": true,
+          "error": null,
+          "sampling_violations": [],
+          "lamp_violations": [],
+          "transitions": [
+            {
+              "pair": [
+                "EAST",
+                "WEST"
+              ],
+              "to_side": "WEST",
+              "t": 7000,
+              "write_seq": 2,
+              "dark_us": 3000,
+              "required_us": 2000,
+              "ok": true
+            }
+          ],
+          "writes": [
+            {
+              "seq": 0,
+              "t": 4000,
+              "point": "phase_east:exit",
+              "op": "clear",
+              "operand": 1,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "seq": 1,
+              "t": 4000,
+              "point": "phase_east:exit",
+              "op": "set",
+              "operand": 4,
+              "before": 0,
+              "after": 4
+            },
+            {
+              "seq": 2,
+              "t": 7000,
+              "point": "phase_dark:exit",
+              "op": "write",
+              "operand": 6,
+              "before": 4,
+              "after": 6
+            }
+          ],
+          "finished_at": 9100,
+          "wave": {
+            "schema": "fwstack/wave/v1",
+            "config": "signctl2@0a6c236991d5487a+VENUE@3c0491c88fb1323f/shared",
+            "config_id": "86242de65396753b",
+            "hooks": {
+              "name": "联锁换牌",
+              "fingerprint": "c52515ca10ce76ee"
+            },
+            "mode": "SIGN",
+            "width": 3,
+            "init": 1,
+            "finished_at": 9100,
+            "writes": [
+              {
+                "seq": 0,
+                "t": 4000,
+                "point": "phase_east:exit",
+                "op": "clear",
+                "operand": 1,
+                "before": 1,
+                "after": 0
+              },
+              {
+                "seq": 1,
+                "t": 4000,
+                "point": "phase_east:exit",
+                "op": "set",
+                "operand": 4,
+                "before": 0,
+                "after": 4
+              },
+              {
+                "seq": 2,
+                "t": 7000,
+                "point": "phase_dark:exit",
+                "op": "write",
+                "operand": 6,
+                "before": 4,
+                "after": 6
+              }
+            ],
+            "lines": [
+              {
+                "line": 0,
+                "start_level": 1,
+                "changes": [
+                  {
+                    "t": 4000,
+                    "seq": 0,
+                    "level": 0
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 1,
+                    "start": 0,
+                    "end": 4000,
+                    "duration": 4000
+                  },
+                  {
+                    "level": 0,
+                    "start": 4000,
+                    "end": 9100,
+                    "duration": 5100
+                  }
+                ]
+              },
+              {
+                "line": 1,
+                "start_level": 0,
+                "changes": [
+                  {
+                    "t": 7000,
+                    "seq": 2,
+                    "level": 1
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 0,
+                    "start": 0,
+                    "end": 7000,
+                    "duration": 7000
+                  },
+                  {
+                    "level": 1,
+                    "start": 7000,
+                    "end": 9100,
+                    "duration": 2100
+                  }
+                ]
+              },
+              {
+                "line": 2,
+                "start_level": 0,
+                "changes": [
+                  {
+                    "t": 4000,
+                    "seq": 1,
+                    "level": 1
+                  }
+                ],
+                "segments": [
+                  {
+                    "level": 0,
+                    "start": 0,
+                    "end": 4000,
+                    "duration": 4000
+                  },
+                  {
+                    "level": 1,
+                    "start": 4000,
+                    "end": 9100,
+                    "duration": 5100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "first_failure": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "fwstack/session/v1",
+  "name": "东西向换牌·西灯提前场（西灯第3拍即亮、东灯第4拍才灭）",
+  "contract": {"tick_us": 1000, "min_dark_ticks": 2},
+  "wiring": "../wiring/venue_no.fwwire",
+  "replays": [
+    {
+      "config": "../../build/signctl_venue_shared.json",
+      "events": "../events_sign.json",
+      "hooks": "../hooks/sign_moved.fwhook",
+      "mode": "SIGN"
+    }
+  ]
+}

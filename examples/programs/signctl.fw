@@ -1,0 +1,47 @@
+# 换牌教学控制板固件：前台按相位函数走完“东灯保持—全暗—西灯保持”的换牌序列。
+# 输出字的每一笔由挂写单挂到这些函数的进出点；固件本身不含任何输出接线。
+# 中断只在 west_hold 的 settle 区间开放，排队事件在换牌完成后才得到处理，
+# 因此换牌各拍不受事件到达影响。
+program signctl {
+    mode SIGN entry run;
+
+    irq high handler hi_isr arrivals 2 per_period;
+    irq low  handler lo_isr arrivals 1 per_period;
+
+    func run(frame 32 bytes, work 0 us) : mode SIGN {
+        irq off all;
+        call east_hold;
+        call dark_gap;
+        call west_hold;
+    }
+
+    # 东灯相位：mark_b 在第 3 拍末退出（t=3000us），east_hold 自身在第 4 拍末退出（t=4000us）
+    func east_hold(frame 24 bytes, work 1000 us) {
+        call mark_b;
+    }
+    func mark_b(frame 16 bytes, work 3000 us) {
+    }
+
+    # 全暗相位：第 7 拍末退出（t=7000us）
+    func dark_gap(frame 24 bytes, work 3000 us) {
+    }
+
+    # 西灯相位：进入后开放中断，让排队事件在换牌完成后得到处理
+    func west_hold(frame 24 bytes, work 1000 us) {
+        region settle open high, low {
+            call settle_work;
+        }
+    }
+    func settle_work(frame 16 bytes, work 2000 us) {
+    }
+
+    # 从未被调用：挂在它进出点上的笔不得在波形里出现
+    func spare(frame 16 bytes, work 100 us) {
+    }
+
+    func hi_isr(frame 24 bytes, work 40 us) {
+    }
+
+    func lo_isr(frame 24 bytes, work 60 us) {
+    }
+}

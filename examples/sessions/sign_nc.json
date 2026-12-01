@@ -1,0 +1,14 @@
+{
+  "schema": "fwstack/session/v1",
+  "name": "东西向换牌·联锁新场（另一次交付，常闭联锁+同拍连写+并写）",
+  "contract": {"tick_us": 1000, "min_dark_ticks": 2},
+  "wiring": "../wiring/venue_nc.fwwire",
+  "replays": [
+    {
+      "config": "../../build/signctl2_venue_shared.json",
+      "events": "../events_sign.json",
+      "hooks": "../hooks/sign_nc.fwhook",
+      "mode": "SIGN"
+    }
+  ]
+}

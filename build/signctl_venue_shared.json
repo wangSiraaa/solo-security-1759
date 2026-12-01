@@ -1,0 +1,59 @@
+{
+  "schema": "fwstack/config/v1",
+  "program": {
+    "name": "signctl",
+    "path": "examples/programs/signctl.fw",
+    "fingerprint": "37f8349027eb7b95"
+  },
+  "board": {
+    "name": "VENUE",
+    "path": "examples/boards/signboard.fwboard",
+    "fingerprint": "3c0491c88fb1323f"
+  },
+  "stack_model": "shared",
+  "guarantees": {
+    "foreground_peak_bytes": 72,
+    "shared_peak_bytes": 96,
+    "interrupt_peak_bytes": 24,
+    "worst_latency_us": {
+      "high": 7000,
+      "low": 7080
+    },
+    "worst_response_us": {
+      "high": 7040,
+      "low": 7140
+    },
+    "deadline_us": {
+      "high": 12000,
+      "low": 12000
+    },
+    "period_load_us": 10140,
+    "sample_period_us": 20000,
+    "arrivals_per_period": {
+      "high": 2,
+      "low": 1
+    }
+  },
+  "memory_layout": [
+    {
+      "name": "main_stack",
+      "size": 96,
+      "start": 0,
+      "end": 96
+    }
+  ],
+  "open_points": [
+    {
+      "op_id": "region:settle@west_hold:3.0",
+      "function": "west_hold",
+      "path": "3.0",
+      "mask": [
+        "high",
+        "low"
+      ]
+    }
+  ],
+  "modes": {
+    "SIGN": "run"
+  }
+}
